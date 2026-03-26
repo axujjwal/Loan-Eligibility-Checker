@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Loan Eligibility Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="loader-orbit">
+      <div class="loader-core"></div>
+    </div>
+    <p>Loading eligibility checker</p>
+  </div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div class="brand-copy">
+          <p class="eyebrow">Loan Planning Suite</p>
+          <h2>Personal Loan Eligibility Checker</h2>
+        </div>
+      </div>
+
+      <a class="top-link" href="#">Made By COWEBSMITH</a>
+    </header>
+
+    <section class="checker-grid">
+      <section class="panel form-panel">
+        <div class="panel-heading">
+          <p class="section-tag">Applicant details</p>
+          <h2>Enter your information</h2>
+          <p>Fill in the fields below to calculate your eligible EMI and maximum loan amount.</p>
+        </div>
+
+        <form id="eligibility-form" class="eligibility-form" novalidate>
+          <label class="field">
+            <span>Monthly Income</span>
+            <input type="number" id="monthly-income" min="0" step="1000" placeholder="e.g. 85000">
+            <small class="error" id="monthly-income-error"></small>
+          </label>
+
+          <label class="field">
+            <span>Expected Loan Amount</span>
+            <input type="number" id="expected-loan-amount" min="0" step="1000" placeholder="e.g. 300000">
+            <small class="error" id="expected-loan-amount-error"></small>
+          </label>
+
+          <label class="field">
+            <span>Age</span>
+            <input type="number" id="age" min="0" step="1" placeholder="e.g. 30">
+            <small class="error" id="age-error"></small>
+          </label>
+
+          <label class="field">
+            <span>Employment Type</span>
+            <select id="employment-type">
+              <option value="">Select employment type</option>
+              <option value="Salaried">Salaried</option>
+              <option value="Self-employed">Self-employed</option>
+            </select>
+            <small class="error" id="employment-type-error"></small>
+          </label>
+
+          <label class="field">
+            <span>Purpose of Loan</span>
+            <select id="loan-purpose">
+              <option value="">Select loan purpose</option>
+              <option value="Medical">Medical</option>
+              <option value="Education">Education</option>
+              <option value="Travel">Travel</option>
+              <option value="Wedding">Wedding</option>
+              <option value="Home Improvement">Home Improvement</option>
+              <option value="Debt Consolidation">Debt Consolidation</option>
+              <option value="Business">Business</option>
+              <option value="Other">Other</option>
+            </select>
+            <small class="error" id="loan-purpose-error"></small>
+          </label>
+
+          <label class="field">
+            <span>Loan Tenure (Months)</span>
+            <input type="number" id="loan-tenure" min="1" step="1" placeholder="e.g. 60">
+            <small class="error" id="loan-tenure-error"></small>
+          </label>
+
+          <div class="button-row">
+            <button type="submit" class="primary-btn">Check Eligibility</button>
+            <button type="button" class="secondary-btn" id="reset-btn">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="panel-heading">
+          <p class="section-tag">Loan summary</p>
+          <h2>Your eligibility result</h2>
+          <p>The result updates after validation and uses color-coded status cards for quick understanding.</p>
+        </div>
+
+        <div class="status-banner neutral" id="status-banner">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <p class="status-label">Status</p>
+            <strong id="status-text">Awaiting Input</strong>
+          </div>
+        </div>
+
+        <div class="result-grid" id="result-grid">
+          <article class="result-card">
+            <span>Eligible EMI</span>
+            <strong id="eligible-emi">₹0.00</strong>
+          </article>
+          <article class="result-card">
+            <span>Approved Loan Amount</span>
+            <strong id="approved-loan">₹0.00</strong>
+          </article>
+          <article class="result-card">
+            <span>Total Repayment</span>
+            <strong id="total-repayment">₹0.00</strong>
+          </article>
+          <article class="result-card">
+            <span>Interest Rate</span>
+            <strong id="interest-rate-output">32% p.a.</strong>
+          </article>
+        </div>
+
+        <p class="result-note" id="result-note">
+          Enter all fields and click the button to check whether you are eligible.
+        </p>
+      </section>
+    </section>
+
+    <section class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">Modern fintech tool</p>
+        <h1>Personal Loan Eligibility Checker</h1>
+        <p class="hero-text">
+          Check whether your expected loan amount fits your profile based on income, age, employment, purpose, tenure, and a fixed rate.
+        </p>
+        <div class="hero-badges">
+          <span>Responsive layout</span>
+          <span>Instant eligibility logic</span>
+          <span>Clear status indicators</span>
+        </div>
+      </div>
+
+      <div class="hero-glow" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
